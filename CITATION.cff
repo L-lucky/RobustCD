@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the RobustCD release or commit used."
+title: RobustCD
+type: software
+authors:
+  - name: RobustCD contributors
+abstract: "A reproducible evaluation framework for input-wise robustness in bitemporal remote sensing change detection."
+preferred-citation:
+  type: unpublished
+  title: "Input-Wise Robustness in Bitemporal Remote Sensing Change Detection"
+  authors:
+    - family-names: Zhou
+      given-names: Guoqing
+    - family-names: Li
+      given-names: Daokai
+    - family-names: Wu
+      given-names: Le
+    - family-names: Zhong
+      given-names: Xiang
+    - family-names: Guang
+      given-names: Shenghai
+    - family-names: Zhang
+      given-names: Guanqi

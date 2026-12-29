@@ -2,20 +2,22 @@
 
 **Paired Robustness Evaluation for Bitemporal Remote Sensing Change Detection**
 
-RobustCD is a reproducible evaluation framework for input-wise robustness in bitemporal remote sensing change detection. It accompanies the manuscript *Input-Wise Robustness in Bitemporal Remote Sensing Change Detection*.
+RobustCD accompanies the manuscript *Input-Wise Robustness in Bitemporal Remote Sensing Change Detection*. It tests how much accuracy a single-date check can miss by comparing the same disturbance applied separately to the archive image and the recent image.
 
-This repository reproduces statistics from the 11-checkpoint, seven-degradation version of the study. It includes derived measurements and evaluation code, not imagery, trained weights, model implementations or a training pipeline. No network connection or GPU is needed after installing NumPy.
+The main comparison covers 11 detector–dataset configurations, seven simulated degradations and three severity levels (231 paired conditions). You can recompute the reported statistics from derived measurements on a CPU, [score your own predictions](#evaluate-your-own-predictions), or [connect a detector](#optional-model-adapter). The statistical replay does not train models or rerun inference on the original imagery.
 
 ## Quick start
 
-If using RobustCD.zip, extract it and open a terminal inside the RobustCD folder containing this README. From the repository root, with Python 3.10+ (tested on Python 3.12 and NumPy 1.26.4):
+Download **Source code (zip)** from [Releases](https://github.com/L-lucky/RobustCD/releases) for a tagged version, or use **Code → Download ZIP** for the current branch. Extract the archive and open a terminal in the directory containing `reproduce.py` and `data/`.
+
+Use Python 3.10+ and NumPy (tested with Python 3.12 and NumPy 1.26.4). After installation, the statistical replay runs offline without a GPU.
 
 ```bash
 python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-The script locates data relative to its own file, checks SHA-256 digests, writes CSVs to **outputs/** and checks results against **data/paper_cells.csv**. Do not use Python -O: some consistency checks rely on assertions. Rerunning replaces the generated CSVs. Run **python verify.py** to recheck existing outputs only. Preserve the original bytes of data files, particularly CSV line endings; .gitattributes is included for Git.
+The script checks the SHA-256 digests of 18 files in `data/`, writes 16 CSVs to `outputs/` and checks selected results against `data/paper_cells.csv`. Rerunning replaces the generated CSVs. Use `python verify.py` to check existing outputs without recomputing them. Do not use `python -O`: some checks rely on assertions. If a checksum fails, restore the original data files, including their line endings.
 
 Expected last lines:
 
@@ -28,7 +30,13 @@ The reference file contains selected numeric cells and ratios extracted from the
 
 ## Citation
 
-If you use RobustCD, please cite the accompanying manuscript and identify the release or commit used for your evaluation. See [CITATION.cff](CITATION.cff) for citation metadata.
+Guoqing Zhou, Daokai Li, Le Wu, Xiang Zhong, Shenghai Guang, and Guanqi Zhang. “Input-Wise Robustness in Bitemporal Remote Sensing Change Detection.” Unpublished manuscript.
+
+Please cite the manuscript and record the software tag (e.g., `v1.0.0`) or commit hash you used. [CITATION.cff](CITATION.cff) distinguishes the software contributors from the manuscript authors.
+
+## License and data
+
+The original Python code is available under the [MIT License](LICENSE). This license does not cover the derived measurements in `data/`, the manuscript, or third-party materials. The measurements are supplied for statistical replay. For other uses requiring permission, contact the rights holders. The repository does not redistribute source imagery, trained weights or detector implementations.
 
 ## What is reproduced?
 

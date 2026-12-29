@@ -1,10 +1,19 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript and identify the RobustCD release or commit used."
-title: RobustCD
+title: "RobustCD: Paired Robustness Evaluation for Bitemporal Remote Sensing Change Detection"
 type: software
+version: "1.0.0"
+repository-code: "https://github.com/L-lucky/RobustCD"
+license: MIT
+keywords:
+  - remote sensing
+  - change detection
+  - bitemporal imagery
+  - robustness evaluation
+  - reproducibility
 authors:
   - name: RobustCD contributors
-abstract: "A reproducible evaluation framework for input-wise robustness in bitemporal remote sensing change detection."
+abstract: "Python tools for paired evaluation of bitemporal change detectors. The statistical replay uses derived measurements to compare single-date and worst-date F1 scores across 231 simulated degradation conditions."
 preferred-citation:
   type: unpublished
   title: "Input-Wise Robustness in Bitemporal Remote Sensing Change Detection"

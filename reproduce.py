@@ -133,16 +133,15 @@ def linkage():
     from controls import ranks, partial
     out = []
     for (code,),rs in groups(read(DATA/'linkage.csv'),'code').items():
-        for cohort in ['all','exact'] if code=='C05' else ['all']:
-            x = np.array([[float(r[k]) for k in ('gradient','gap','changed','clean')]
-                          for r in rs if cohort=='all' or r['exact']=='True'])
-            assert len(x)==(935 if cohort=='all' else 864)
-            a,b = x[np.abs(x[:,1])>1e-12,:2].T
-            hit = (a>0)==(b>0)
-            out.append(dict(code=code,cohort=cohort,n=len(x),
-                            rho=np.corrcoef(ranks(x[:,0]),ranks(x[:,1]))[0,1],
-                            partial=partial(x),non_ties=len(a),hits=sum(hit),fixed_t2=sum(b>0),
-                            accuracy=hit.mean(),balanced=(hit[b>0].mean()+hit[b<0].mean())/2))
+        x = np.array([[float(r[k]) for k in ('gradient','gap','changed','clean')]
+                      for r in rs])
+        assert len(x)==935
+        a,b = x[np.abs(x[:,1])>1e-12,:2].T
+        hit = (a>0)==(b>0)
+        out.append(dict(code=code,cohort='all',n=len(x),
+                        rho=np.corrcoef(ranks(x[:,0]),ranks(x[:,1]))[0,1],
+                        partial=partial(x),non_ties=len(a),hits=sum(hit),fixed_t2=sum(b>0),
+                        accuracy=hit.mean(),balanced=(hit[b>0].mean()+hit[b<0].mean())/2))
     report('IX_linkage',out)
 
 

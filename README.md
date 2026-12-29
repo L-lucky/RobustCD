@@ -20,7 +20,7 @@ The script locates data relative to its own file, checks SHA-256 digests, writes
 Expected last lines:
 
 ```text
-696 reference checks passed at printed precision.
+693 reference checks passed at printed precision.
 Replay completed. See outputs/.
 ```
 
@@ -37,8 +37,8 @@ If you use RobustCD, please cite the accompanying manuscript and identify the re
 | I–III | config.csv, counts.csv | I_clean, II_families, III_summary, pairs and selection. Recomputed from pooled confusion counts. |
 | IV–VI | attacks.csv | attacks: mean losses, date gaps and fidelity metrics from 96 run records. PGD_bs8 is the separate WHU batch-size check. Continuous trajectory below. |
 | VI–VII | windows.csv, trajectory.csv | VII_trajectory: repeated attack steps on the same WHU windows, grid offsets, omitted quadrants and half-mosaics. Min/max are seed ranges, not confidence intervals. |
-| VIII | swap.csv, training.csv, order_index.csv, order.npz | swap, training and VIII_order. Repeated-image inputs have flip rates only; undefined clean/loss entries are NaN. Severe haze and local displacement use paired scene intervals. |
-| IX | linkage.csv | IX_linkage: rank correlations, partial correlations controlling for change area and clean F1, and date-selection accuracy. Exclude absolute gaps at or below 1e-12 for selection. Exact denotes matching clean confusion counts. |
+| VIII | swap.csv, training.csv, order_index.csv, order.npz | swap, training and VIII_order. For identical inputs, Table VIII reports pixel flip rates and their difference (slot 2 minus slot 1) to four decimal places. The CSV retains full precision; undefined clean and loss entries are NaN. Severe haze and local displacement use paired scene intervals. |
+| IX | linkage.csv | IX_linkage: Spearman and partial Spearman correlations use all 935 change-present pairs per model. Partial correlations control for change fraction and clean F1. Date-selection accuracy excludes absolute gaps at or below 1e-12, leaving 918 pairs for ChangeFormer and 765 for ChangeMamba-Tiny. |
 | X | matched.csv, exchange.csv | X_fusion: means, sample SD and paired changes; console checks 18,432 stored exchange comparisons. |
 | XI–XII | sparse.csv, errors.csv | XI_XII_sparse: per-seed pooled F1, precision, recall and errors; FPR_empty uses only the 1,113 change-free pairs. SSIM/LPIPS use stored scores; PSNR uses each seed's mean MSE. errors.csv cross-checks ARS counts. |
 | XIII | scene_counts.csv | subgroups, mask_contrasts, area_contrasts: paired scene bootstrap, 2,000 draws, seed 2026. Loss % in the table uses rel2_pct. |
